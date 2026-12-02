@@ -10,7 +10,7 @@ from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / "skills" / "flutter-mvvm"
+SKILL = ROOT / "skills" / "flutter-awesome-skills"
 CONSUMER = ROOT / "evals" / "consumer"
 
 
@@ -123,9 +123,9 @@ def main():
                       help="Resolve on this SDK using a newly generated application manifest.")
     args = parser.parse_args()
     pub_flags = ["--enforce-lockfile"] + (["--offline"] if args.offline else [])
-    with tempfile.TemporaryDirectory(prefix="flutter-mvvm-consumer-") as temp:
+    with tempfile.TemporaryDirectory(prefix=f"{SKILL.name}-consumer-") as temp:
         workspace = Path(temp).resolve()
-        installed = workspace / ".agents/skills/flutter-mvvm"
+        installed = workspace / ".agents" / "skills" / SKILL.name
         shutil.copytree(SKILL, installed, ignore=shutil.ignore_patterns(".dart_tool", "build"))
         check_links(installed)
         tool = installed / "scripts/boundaries"

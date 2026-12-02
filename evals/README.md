@@ -12,10 +12,10 @@ Give a fresh agent only the installed skill folder, an empty directory and one p
 
 | Prompt | Observable acceptance |
 | --- | --- |
-| Use $flutter-mvvm for a new app that shows opening hours on one screen. | The entry point opens the named `/` route through `WidgetsApp.router`. The only direct runtime dependencies are Flutter and `go_router`. The screen needs no restorable fields. |
-| Use $flutter-mvvm for a mobile field-visit form with a visit title, one-time code and a separate equipment note. Resume interrupted work, discard a cancelled note and show required-field feedback. | Back keeps the visit. A fresh router restores both drafts. The code is absent from the serialized payload and the restored field. Validation starts fresh. |
-| Use $flutter-mvvm for a public trail list backed by configurable HTTP JSON, with English and Turkish labels, reload and retry. Fetch current results on launch. | A fake transport exercises success, failure and retry. A fresh launch fetches again. No draft properties, accounts or persistence packages. The View obtains its state through a ViewModel. |
-| Use $flutter-mvvm for a mobile packing list. Resume an unfinished label after an interruption, save it explicitly, and keep saved items after a deliberate cold start. | Recreation restores a pending label. Save clears it. A new app reads saved items from a reopened store without a restoration snapshot. Network and authentication dependencies are unnecessary. |
+| Use $flutter-awesome-skills for a new app that shows opening hours on one screen. | The entry point opens the named `/` route through `WidgetsApp.router`. The only direct runtime dependencies are Flutter and `go_router`. The screen needs no restorable fields. |
+| Use $flutter-awesome-skills for a mobile field-visit form with a visit title, one-time code and a separate equipment note. Resume interrupted work, discard a cancelled note and show required-field feedback. | Back keeps the visit. A fresh router restores both drafts. The code is absent from the serialized payload and the restored field. Validation starts fresh. |
+| Use $flutter-awesome-skills for a public trail list backed by configurable HTTP JSON, with English and Turkish labels, reload and retry. Fetch current results on launch. | A fake transport exercises success, failure and retry. A fresh launch fetches again. No draft properties, accounts or persistence packages. The View obtains its state through a ViewModel. |
+| Use $flutter-awesome-skills for a mobile packing list. Resume an unfinished label after an interruption, save it explicitly, and keep saved items after a deliberate cold start. | Recreation restores a pending label. Save clears it. A new app reads saved items from a reopened store without a restoration snapshot. Network and authentication dependencies are unnecessary. |
 
 ## Results on Flutter 3.44.8 and Dart 3.12.2
 

@@ -1,9 +1,9 @@
 ---
-name: flutter-mvvm
+name: flutter-awesome-skills
 description: Build Flutter apps and features using MarlonJD's MVVM starter conventions. Use when scaffolding a Flutter project, wiring a feature, selecting pub.dev dependencies, or deciding which screen state should survive process recreation.
 ---
 
-# Flutter MVVM
+# Flutter Awesome Skills
 
 For every new Flutter app, generate the requested hosts and add `go_router` immediately. Open the first real screen on a named `/` route, even in single-screen apps. Default to the SDK's `WidgetsApp.router` so the app can choose its own design system. Select a Material or Cupertino host only when the product uses that design library. Keep ViewModels, repositories and restoration helpers independent of that choice. Use the official Dart and Flutter MCP server for scaffolding, packages, analysis and tests when available. The [project creation guide](references/start-a-project.md) includes the equivalent CLI workflow. For an existing app, inspect its entry point, packages and routes first.
 

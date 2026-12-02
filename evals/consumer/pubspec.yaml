@@ -1,5 +1,5 @@
 name: mvvm_skill_probe
-description: Disposable consumer for the Flutter MVVM skill tests.
+description: Disposable consumer for the Flutter Awesome Skills skill tests.
 publish_to: none
 environment:
   sdk: ^3.12.2
