@@ -1,0 +1,30 @@
+name: Verify skill
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  consumer:
+    name: Flutter ${{ matrix.label }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: 3.44.8 locked
+            version: '3.44.8'
+            args: ''
+          - label: latest stable
+            version: ''
+            args: --fresh
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
+        with:
+          channel: stable
+          flutter-version: ${{ matrix.version }}
+          cache: true
+      - run: flutter --version
+      - run: python3 tool/verify.py ${{ matrix.args }}

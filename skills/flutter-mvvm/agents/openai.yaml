@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flutter MVVM"
+  short_description: "Build Flutter features with clear state ownership"
+  default_prompt: "Use $flutter-mvvm to build a Flutter feature and verify its state lifetimes."
