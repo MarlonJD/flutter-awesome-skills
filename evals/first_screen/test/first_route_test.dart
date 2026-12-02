@@ -29,9 +29,7 @@ void main() {
     router.dispose();
   });
 
-  testWidgets('WidgetsApp restores a nested page and its Back destination', (
-    tester,
-  ) async {
+  testWidgets('WidgetsApp restores an edited draft and Back', (tester) async {
     GoRouter newRouter() => GoRouter(
       restorationScopeId: 'routes',
       routes: [
@@ -39,7 +37,7 @@ void main() {
           path: '/',
           builder: (_, _) => const Text('Guide'),
           routes: [
-            GoRoute(path: 'map', builder: (_, _) => const Text('Trail map')),
+            GoRoute(path: 'note', builder: (_, _) => const _TrailNoteView()),
           ],
         ),
       ],
@@ -52,9 +50,10 @@ void main() {
     final original = newRouter();
     await tester.pumpWidget(host(original));
     await tester.pumpAndSettle();
-    original.go('/map');
+    original.go('/note');
     await tester.pumpAndSettle();
-    expect(find.text('Trail map'), findsOneWidget);
+    await tester.enterText(find.byType(EditableText), 'Take the east trail');
+    await tester.pump();
     final snapshot = await tester.getRestorationData();
     await tester.pumpWidget(const SizedBox.shrink());
     original.dispose();
@@ -63,7 +62,10 @@ void main() {
     final restored = newRouter();
     await tester.pumpWidget(host(restored));
     await tester.pumpAndSettle();
-    expect(find.text('Trail map'), findsOneWidget);
+    expect(
+      tester.widget<EditableText>(find.byType(EditableText)).controller.text,
+      'Take the east trail',
+    );
     expect(restored.canPop(), isTrue);
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
@@ -71,4 +73,46 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     restored.dispose();
   });
+}
+
+class _TrailNoteViewModel {
+  final draft = RestorableTextEditingController();
+
+  void dispose() => draft.dispose();
+}
+
+class _TrailNoteView extends StatefulWidget {
+  const _TrailNoteView();
+
+  @override
+  State<_TrailNoteView> createState() => _TrailNoteState();
+}
+
+class _TrailNoteState extends State<_TrailNoteView> with RestorationMixin {
+  final viewModel = _TrailNoteViewModel();
+  final focus = FocusNode();
+
+  @override
+  String get restorationId => 'trail_note';
+
+  @override
+  void restoreState(RestorationBucket? oldBucket, bool initialRestore) {
+    registerForRestoration(viewModel.draft, 'draft');
+  }
+
+  @override
+  Widget build(BuildContext context) => EditableText(
+    controller: viewModel.draft.value,
+    focusNode: focus,
+    style: const TextStyle(fontSize: 18, color: Color(0xFF202824)),
+    cursorColor: const Color(0xFF202824),
+    backgroundCursorColor: const Color(0xFFF8F7F3),
+  );
+
+  @override
+  void dispose() {
+    focus.dispose();
+    viewModel.dispose();
+    super.dispose();
+  }
 }
