@@ -1,0 +1,9 @@
+name: flutter_mvvm_boundaries
+description: Read-only checks for direct dependencies in the starter's feature layout.
+publish_to: none
+environment:
+  sdk: ^3.12.2
+dependencies:
+  analyzer: ^13.0.0
+  path: ^1.9.1
+  yaml: ^3.1.3
